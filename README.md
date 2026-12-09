@@ -33,3 +33,13 @@ scripts/build-app.sh --install               # build, sign, copy to /Application
 
 Murmure opens at login (toggle in Settings). On first launch, grant **Accessibility** and **Microphone**. If Fn opens the
 emoji picker, set *Keyboard › Press 🌐 key to* to *Do Nothing*.
+
+## Linux Wayland Preferences (`murmure-settings`)
+
+On Linux/Wayland (`omarchnix` + Hyprland), `murmure-settings` (`desktop/lean`) provides a zero-GTK native Wayland + Vulkan 1.3 preferences window built on [`Th0rgal/lean-ui`](https://github.com/Th0rgal/lean-ui) (`LeanUI.Kit.AppShell`), speaking protocol v1 directly to `$VOICED_SOCKET` (`$XDG_RUNTIME_DIR/voiced.sock`) and persisting preferences atomically to `$XDG_CONFIG_HOME/murmure/settings.json`:
+
+```sh
+nix build .#murmure-settings
+./result/bin/murmure-settings --self-test
+./result/bin/murmure-settings --headless-golden-suite /tmp/murmure-goldens
+```
